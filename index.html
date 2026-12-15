@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="style.css?v=15" />
 </head>
 
 <body>
@@ -771,6 +771,22 @@
     <button type="button" id="slotAddLinkBtn" hidden></button>
 
     <script src="script.js?v=6"></script>
+    <script>
+        // mobile menu
+        (function() {
+            var drawer = document.getElementById("mobileDrawer");
+            document.addEventListener("click", function(e) {
+                var t = e.target;
+                if (!drawer || !t.closest) return;
+                if (t.closest("#mobileMenuBtn")) {
+                    e.stopPropagation();
+                    drawer.classList.toggle("open");
+                } else if (drawer.classList.contains("open") && (t.closest("#mobileDrawer a") || !t.closest(".site-header"))) {
+                    drawer.classList.remove("open");
+                }
+            }, true);
+        })();
+    </script>
 </body>
 
 </html>
