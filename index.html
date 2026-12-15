@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poulami Nandi — Frontend Developer</title>
+    <meta name="description" content="Poulami Nandi — Frontend Developer. See my websites, mobile app work and design projects." />
+    <meta name="author" content="Poulami Nandi" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=12" />
+</head>
+
+<body>
+
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-shell">
+            <a href="#top" class="brand" aria-label="Poulami Nandi Home">
+                <div class="brand-avatar">
+                    <img src="Poulami.jpg" alt="Poulami Nandi" />
+                </div>
+                <span class="brand-name">Poulami Nandi</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="Poulami%20Nandi.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>                    Resume
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=poulami.n.official@gmail.com&amp;su=Job%20opportunity%20for%20Poulami" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hire Me</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+            </div>
+        </div>
+
+        <!-- mobile menu -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <div class="mobile-drawer-cta">
+                <a href="Poulami%20Nandi.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Resume</a>
+                <a href="#contact" class="btn btn-primary btn-sm">Let's Connect</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- hero -->
+        <section class="hero-section">
+            <div class="ambient-orb orb-sky" data-parallax="0.16" aria-hidden="true"></div>
+            <div class="ambient-orb orb-lavender" data-parallax="-0.14" aria-hidden="true"></div>
+            <div class="ambient-orb orb-gold" data-parallax="0.1" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 class="hero-title hero-anim" style="--d: 0.05s;">
+                        Building clean web interfaces with <span class="serif-accent">care &amp; detail.</span>
+                    </h1>
+
+                    <p class="hero-subtitle hero-anim" style="--d: 0.16s;">
+                        I'm <strong>Poulami Nandi</strong>, a Frontend Developer. I build responsive websites and help develop mobile apps in React Native. I can also design the UI/UX for a project, as I've done it before.
+                    </p>
+
+                    <div class="hero-cta-group hero-anim" style="--d: 0.26s;">
+                        <a href="#projects" class="btn btn-primary">
+              See my projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+                        <a href="Poulami%20Nandi.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>                            View Resume
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics hero-anim" style="--d: 0.36s;">
+                        <div class="metric-pill">
+                            <span class="metric-val">10+</span>
+                            <span class="metric-lbl">Web &amp; UI/UX Projects</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-pill">
+                            <span class="metric-val">React &amp; RN</span>
+                            <span class="metric-lbl">Web + Mobile</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-pill">
+                            <span class="metric-val">AI + UX</span>
+                            <span class="metric-lbl">How I Work</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual hero-anim" style="--d: 0.18s;">
+                    <div class="portrait-backdrop-card" aria-hidden="true"></div>
+                    <div class="portrait-frame">
+                        <img src="Poulami.jpg" alt="Poulami Nandi — Frontend Developer" class="portrait-img" />
+                        <div class="portrait-gradient-veil" aria-hidden="true"></div>
+
+                        <div class="portrait-status-pill">
+                            <span class="pulse-dot"></span>
+                            <span>Open to Full-Time Roles</span>
+                        </div>
+
+                        <div class="portrait-identity-card">
+                            <div>
+                                <p class="portrait-name">Poulami Nandi</p>
+                                <p class="portrait-role">Frontend Developer</p>
+                            </div>
+                            <div class="portrait-socials">
+                                <a href="https://github.com/Poulami-sudo" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                </a>
+                                <a href="https://www.linkedin.com/in/poulami-nandi-b07901323" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-badge">
+                        <span class="floating-badge-icon">✦</span>
+                        <div>
+                            <strong>Code · Design · Build</strong>
+                            <span>Web · Mobile · UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- scrolling skills strip -->
+        <div class="capabilities-marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Frontend Development</span><i>✦</i>
+                <span>React UI</span><i>✦</i>
+                <span>Expo &amp; React Native</span><i>✦</i>
+                <span>Figma Design Systems</span><i>✦</i>
+                <span>AI-Assisted Development</span><i>✦</i>
+                <span>Responsive Web Apps</span><i>✦</i>
+                <span>Interactive Prototyping</span><i>✦</i>
+                <span>SQL &amp; Backend Foundations</span><i>✦</i>
+                <span>Frontend Development</span><i>✦</i>
+                <span>React UI</span><i>✦</i>
+                <span>Expo &amp; React Native</span><i>✦</i>
+                <span>Figma Design Systems</span><i>✦</i>
+                <span>AI-Assisted Development</span><i>✦</i>
+                <span>Responsive Web Apps</span><i>✦</i>
+                <span>Interactive Prototyping</span><i>✦</i>
+                <span>SQL &amp; Backend Foundations</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- about -->
+        <section id="about" class="section theme-sky">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">ABOUT ME</span>
+                    <h2 class="section-title">Design and code, <span class="serif-accent">side by side.</span></h2>
+                </div>
+
+                <div class="about-bento">
+                    <div class="bento-card bento-main reveal-up">
+                        <div class="bento-about-copy">
+                            <p class="lead-text">
+                                I'm a <strong>Frontend Developer</strong>, and I mostly work with <strong>HTML5, CSS3, JavaScript, React, Expo, and React Native</strong>. I've worked on UI/UX before, so I can design a project's screens too.
+                            </p>
+                            <p class="body-text">
+                                I work remotely as a <strong>Frontend Developer</strong> and I'm also doing my <strong>Master of Computer Applications (MCA)</strong> at Savitribai Phule Pune University (SPPU). I care about layouts that are easy to use
+                                and work well on every screen size.
+                            </p>
+                        </div>
+
+                        <div class="about-highlights-row">
+                            <div class="highlight-box">
+                                <span class="highlight-tag">Current Role</span>
+                                <strong>Frontend Developer</strong>
+                                <p>Working remotely</p>
+                            </div>
+                            <div class="highlight-box">
+                                <span class="highlight-tag">Academic Track</span>
+                                <strong>MCA (Pursuing)</strong>
+                                <p>Savitribai Phule Pune University</p>
+                            </div>
+                            <div class="highlight-box">
+                                <span class="highlight-tag">Languages</span>
+                                <strong>English · Hindi · Bengali</strong>
+                                <p>Comfortable working across teams</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-side-stack">
+                        <div class="bento-card bento-accent-navy reveal-up" style="--delay: 0.1s;">
+                            <span class="card-badge-gold">What Sets Me Apart</span>
+                            <h3>I design it, then build it</h3>
+                            <p>I like working on both sides. I can sketch a screen in Figma and then turn it into React or React Native.</p>
+                        </div>
+
+                        <div class="bento-card reveal-up" style="--delay: 0.18s;">
+                            <span class="card-badge-indigo">My Workflow</span>
+                            <h3>AI as a helper</h3>
+                            <p>I use Cursor, Claude and Perplexity when I'm stuck or researching something. For teamwork, I use Git, GitHub and Jira.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- projects -->
+        <section id="projects" class="section theme-porcelain">
+            <div class="container">
+                <div class="section-header-flex reveal-up">
+                    <div>
+                        <span class="section-kicker">SELECTED WORK</span>
+                        <h2 class="section-title">Things I've <span class="serif-accent">made.</span></h2>
+                    </div>
+
+                    <div class="projects-toolbar-right">
+                        <div class="filter-bar" role="tablist" aria-label="Filter Projects">
+                            <button type="button" class="filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="filter-btn" data-filter="web">Web</button>
+                            <button type="button" class="filter-btn" data-filter="ux">UI/UX &amp; Brand</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+
+                    <!-- Mimo's Bite -->
+                    <article class="project-box slide-left" data-cat="web" data-project-id="mimos">
+                        <a href="https://poulami-sudo.github.io/Mimo-s-Bite/" target="_blank" rel="noopener noreferrer" class="shot" aria-label="Open Mimo's Bite">
+                            <img src="Web%20Banner.img.png" alt="Mimo's Bite bakery banner" />
+                        </a>
+                        <div class="project-content">
+                            <span class="project-domain">Web Development</span>
+                            <h3 class="project-name"><a href="https://poulami-sudo.github.io/Mimo-s-Bite/" target="_blank" rel="noopener noreferrer">Mimo's Bite</a></h3>
+                            <p class="project-summary">A bakery website I designed and coded. It works on both phone and laptop.</p>
+                            <div class="project-tags">
+                                <span>React</span><span>Vite</span><span>CSS</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://poulami-sudo.github.io/Mimo-s-Bite/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live site ↗</a>
+                                <a href="https://github.com/Poulami-sudo/Mimo-s-Bite" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Code</a>
+                                <button type="button" class="btn-case-study" data-open-modal="mimos">Case study →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- DroneTV -->
+                    <article class="project-box slide-right" data-cat="web ux" data-project-id="dronetv">
+                        <a href="https://poulami-sudo.github.io/Dronetv-website/" target="_blank" rel="noopener noreferrer" class="shot" aria-label="Open DroneTV">
+                            <img src="UI-UX-Design%20DroneTV%20Desktop.png" alt="DroneTV homepage design" />
+                        </a>
+                        <div class="project-content">
+                            <span class="project-domain">Web Design · Frontend</span>
+                            <h3 class="project-name"><a href="https://poulami-sudo.github.io/Dronetv-website/" target="_blank" rel="noopener noreferrer">DroneTV</a></h3>
+                            <p class="project-summary">A website about drone technology. I designed it in Figma, then built it with HTML, CSS and JavaScript.</p>
+                            <div class="project-tags">
+                                <span>Figma</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://poulami-sudo.github.io/Dronetv-website/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live site ↗</a>
+                                <a href="https://github.com/Poulami-sudo/Dronetv-website" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Code</a>
+                                <button type="button" class="btn-case-study" data-open-modal="dronetv">Case study →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FinTrack -->
+                    <article class="project-box slide-left" data-cat="ux" data-project-id="fintrack">
+                        <a href="https://github.com/Poulami-sudo/FinTrack-Finance-App-UI-UX" target="_blank" rel="noopener noreferrer" class="shot shot-phone" aria-label="Open FinTrack">
+                            <img src="Home%20%E2%80%94%20Final%20UI.png" alt="FinTrack home screen" />
+                        </a>
+                        <div class="project-content">
+                            <span class="project-domain">UI/UX · Mobile App</span>
+                            <h3 class="project-name"><a href="https://github.com/Poulami-sudo/FinTrack-Finance-App-UI-UX" target="_blank" rel="noopener noreferrer">FinTrack</a></h3>
+                            <p class="project-summary">A Figma design for an app that helps you see where your money goes.</p>
+                            <div class="project-tags">
+                                <span>Figma</span><span>UX Research</span><span>Wireframing</span><span>Prototyping</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/Poulami-sudo/FinTrack-Finance-App-UI-UX" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View on GitHub ↗</a>
+                                <button type="button" class="btn-case-study" data-open-modal="fintrack">Case study →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Luxéa Botanicals -->
+                    <article class="project-box slide-right" data-cat="ux" data-project-id="luxea">
+                        <a href="https://canva.link/q3468ts18txj2tn" target="_blank" rel="noopener noreferrer" class="shot" aria-label="Open Luxéa Botanicals">
+                            <img src="Project%20design.png" alt="Luxéa Botanicals product design" />
+                        </a>
+                        <div class="project-content">
+                            <span class="project-domain">Branding · Visual Design</span>
+                            <h3 class="project-name"><a href="https://canva.link/q3468ts18txj2tn" target="_blank" rel="noopener noreferrer">Luxéa Botanicals</a></h3>
+                            <p class="project-summary">A campaign for a botanical product, where I worked on the brand look and visuals in Canva.</p>
+                            <div class="project-tags">
+                                <span>Canva</span><span>Branding</span><span>Visual Design</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://canva.link/q3468ts18txj2tn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View campaign ↗</a>
+                                <button type="button" class="btn-case-study" data-open-modal="luxea">Case study →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- skills -->
+        <section id="skills" class="section theme-lavender">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">SKILLS</span>
+                    <h2 class="section-title">What I <span class="serif-accent">work with.</span></h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card reveal-up">
+                        <div class="skill-card-head">
+                            <span class="skill-num">01</span>
+                            <h3>Frontend Development</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>HTML5</span><span>CSS3</span><span>JavaScript (ES6+)</span><span>React</span><span>Responsive Web Design</span><span>CSS Grid &amp; Flexbox</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal-up" style="--delay: 0.06s;">
+                        <div class="skill-card-head">
+                            <span class="skill-num">02</span>
+                            <h3>Mobile App Development</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Expo</span><span>React Native</span><span>Cross-Platform UI</span><span>Mobile Navigation</span><span>Touch Gestures</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal-up" style="--delay: 0.12s;">
+                        <div class="skill-card-head">
+                            <span class="skill-num">03</span>
+                            <h3>UI/UX &amp; Product Design</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Figma</span><span>Wireframing</span><span>Interactive Prototyping</span><span>Adobe XD</span><span>Canva</span><span>User Research</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal-up" style="--delay: 0.18s;">
+                        <div class="skill-card-head">
+                            <span class="skill-num">04</span>
+                            <h3>AI-Assisted Development</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Cursor</span><span>Claude</span><span>Perplexity</span><span>AI Debugging &amp; Research</span><span>AI-Assisted Game Dev</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal-up" style="--delay: 0.24s;">
+                        <div class="skill-card-head">
+                            <span class="skill-num">05</span>
+                            <h3>Backend &amp; Databases</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Python (Learning)</span><span>PHP</span><span>Laravel</span><span>MySQL</span><span>SQL</span><span>Backend Fundamentals (Learning)</span><span>REST API Concepts</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal-up" style="--delay: 0.3s;">
+                        <div class="skill-card-head">
+                            <span class="skill-num">06</span>
+                            <h3>Tools &amp; Collaboration</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Git</span><span>GitHub</span><span>Jira</span><span>Visual Studio Code</span><span>Agile Sprints</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- experience -->
+        <section id="experience" class="section theme-porcelain">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">EXPERIENCE</span>
+                    <h2 class="section-title">Where I've <span class="serif-accent">worked.</span></h2>
+                </div>
+
+                <div class="experience-full-layout">
+                    <div class="timeline-wrapper">
+                        <article class="timeline-card reveal-up">
+                            <div class="timeline-period">
+                                <span class="period-badge current">Nov 2026 — Present</span>
+                                <span class="period-loc">Remote · New Town, Kolkata</span>
+                            </div>
+                            <div class="timeline-body">
+                                <h3>Frontend Developer</h3>
+                                <h4>Nexgino Technology Solutions</h4>
+                                <ul>
+                                    <li>I build responsive websites and help develop mobile apps with <strong>Expo</strong> and <strong>React Native</strong>.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="timeline-card reveal-up" style="--delay: 0.08s;">
+                            <div class="timeline-period">
+                                <span class="period-badge">Sep 2026 — Oct 2026</span>
+                                <span class="period-loc">Design Internship</span>
+                            </div>
+                            <div class="timeline-body">
+                                <h3>UI/UX Design Intern</h3>
+                                <h4>LearniLMWorld</h4>
+                                <ul>
+                                    <li>Checked user flows, made wireframes and prototypes in Figma, and worked on keeping screens consistent.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="timeline-card reveal-up" style="--delay: 0.14s;">
+                            <div class="timeline-period">
+                                <span class="period-badge">July 2026 — Present</span>
+                                <span class="period-loc">Independent Practice</span>
+                            </div>
+                            <div class="timeline-body">
+                                <h3>Freelance Frontend &amp; UI/UX Designer</h3>
+                                <h4>Self-Employed</h4>
+                                <ul>
+                                    <li>I take on websites, editorial portals, admin dashboards and branding work for clients.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="timeline-card reveal-up" style="--delay: 0.2s;">
+                            <div class="timeline-period">
+                                <span class="period-badge">Sep 2025 — Apr 2026</span>
+                                <span class="period-loc">Ranchi, Jharkhand</span>
+                            </div>
+                            <div class="timeline-body">
+                                <h3>Dance Teacher</h3>
+                                <h4>Taurian World School, Ranchi</h4>
+                                <ul>
+                                    <li>Taught dance and choreographed school performances.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- education -->
+        <section id="education" class="section theme-sky">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">EDUCATION &amp; CERTIFICATIONS</span>
+                    <h2 class="section-title">What I've <span class="serif-accent">studied.</span></h2>
+                </div>
+
+                <div class="edu-grid">
+                    <div class="edu-card edu-featured reveal-up">
+                        <span class="edu-year">Currently Pursuing</span>
+                        <h3>Master of Computer Applications (MCA)</h3>
+                        <p class="edu-org">Savitribai Phule Pune University (SPPU)</p>
+                        <span class="edu-tag">Postgraduate Computer Science</span>
+                    </div>
+
+                    <div class="edu-card edu-featured reveal-up" style="--delay: 0.08s;">
+                        <span class="edu-year">Completed · Dec 2026</span>
+                        <h3>Full Stack Development with AI Integration</h3>
+                        <p class="edu-org">Physics Wallah (PW Skills)</p>
+                        <span class="edu-tag">Industry Certification</span>
+                    </div>
+
+                    <div class="edu-card reveal-up" style="--delay: 0.14s;">
+                        <span class="edu-year">2025</span>
+                        <h3>Master's in Performing Arts — Dance</h3>
+                        <p class="edu-org">Indira Kala Sangeet Vishwavidyalaya</p>
+                        <span class="edu-tag">Postgraduate Degree</span>
+                    </div>
+
+                    <div class="edu-card reveal-up" style="--delay: 0.2s;">
+                        <span class="edu-year">2022</span>
+                        <h3>Bachelor's in Performing Arts — Dance</h3>
+                        <p class="edu-org">Rabindra Bharati University</p>
+                        <span class="edu-tag">Undergraduate Degree</span>
+                    </div>
+
+                    <div class="edu-card reveal-up" style="--delay: 0.26s;">
+                        <span class="edu-year">2018</span>
+                        <h3>Advanced Diploma in Computer Application</h3>
+                        <p class="edu-org">Brain Power Computer Academy</p>
+                        <span class="edu-tag">Computer Applications Diploma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- contact -->
+        <section id="contact" class="section theme-lavender">
+            <div class="container">
+                <div class="contact-panel reveal-up">
+                    <div class="contact-left">
+                        <span class="section-kicker">LET'S CONNECT</span>
+                        <h2 class="contact-heading">Have a role or a project? <span class="serif-accent">Let's talk.</span></h2>
+                        <p class="contact-sub">
+                            I'm looking for frontend and React Native roles, and I can help with UI/UX too. Email is a good way to reach me, or message me on LinkedIn.
+                        </p>
+
+                        <div class="contact-cta-row">
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=poulami.n.official@gmail.com" target="_blank" rel="noopener" class="btn btn-primary">
+                Send an Email
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+                            <a href="Poulami%20Nandi.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+                Open Resume
+              </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-right">
+                        <div class="contact-card-item" data-copy="poulami.n.official@gmail.com">
+                            <div>
+                                <span class="c-label">Direct Email (Click to Copy)</span>
+                                <strong class="c-value">poulami.n.official@gmail.com</strong>
+                            </div>
+                            <span class="copy-pill">Copy</span>
+                        </div>
+
+                        <div class="contact-card-item" data-copy="+91 7044024455">
+                            <div>
+                                <span class="c-label">Phone / WhatsApp (Click to Copy)</span>
+                                <strong class="c-value">+91 7044024455</strong>
+                            </div>
+                            <span class="copy-pill">Copy</span>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/poulami-nandi-b07901323" target="_blank" rel="noopener noreferrer" class="contact-card-item">
+                            <div>
+                                <span class="c-label">LinkedIn Profile</span>
+                                <strong class="c-value">linkedin.com/in/poulami-nandi-b07901323</strong>
+                            </div>
+                            <span class="copy-pill">Open ↗</span>
+                        </a>
+
+                        <a href="https://github.com/Poulami-sudo" target="_blank" rel="noopener noreferrer" class="contact-card-item">
+                            <div>
+                                <span class="c-label">GitHub Repositories</span>
+                                <strong class="c-value">github.com/Poulami-sudo</strong>
+                            </div>
+                            <span class="copy-pill">Open ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="Poulami.jpg" alt="Poulami Nandi" />
+                <span><strong>Poulami Nandi</strong> · Frontend Developer</span>
+            </div>
+            <p class="footer-tagline">Code · Design · Build</p>
+            <p class="footer-copy">© 2026 Poulami Nandi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- add project popup -->
+    <div class="modal-backdrop" id="addProjectModal" aria-hidden="true">
+        <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="addProjModalTitle">
+            <button type="button" class="modal-close" id="closeAddProjModal" aria-label="Close modal">✕</button>
+            <span class="section-kicker">MANAGE PROJECTS</span>
+            <h3 class="modal-title" id="addProjModalTitle">Add Project or Link</h3>
+            <p class="modal-lead">Add a new project card or attach a link directly from your portfolio—saved automatically in your browser.</p>
+
+            <form id="addProjectForm" class="link-form">
+                <label for="projTitleInput">Project Name</label>
+                <input type="text" id="projTitleInput" placeholder="e.g., Unfold The Clue" required />
+
+                <label for="projCategorySelect">Category</label>
+                <select id="projCategorySelect" class="form-select">
+          <option value="web">Web Development</option>
+          <option value="ux">UI/UX &amp; Brand Design</option>
+        </select>
+
+                <label for="projDomainLabel">Domain Subtitle</label>
+                <input type="text" id="projDomainLabel" placeholder="e.g., Frontend · AI Project" />
+
+                <label for="projUrlInput">Project Link (https://...)</label>
+                <input type="url" id="projUrlInput" placeholder="https://poulami-sudo.github.io/project-name/" required />
+
+                <label for="projTagsInput">Tags (comma separated)</label>
+                <input type="text" id="projTagsInput" placeholder="React, JavaScript, Figma" />
+
+                <label for="projDescInput">Short Description</label>
+                <textarea id="projDescInput" rows="3" class="form-textarea" placeholder="Brief summary of what you built..."></textarea>
+
+                <div class="link-form-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelAddProjBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Add to Portfolio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- add link popup -->
+    <div class="modal-backdrop" id="quickLinkModal" aria-hidden="true">
+        <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="quickLinkTitle">
+            <button type="button" class="modal-close" id="closeQuickLinkModal" aria-label="Close modal">✕</button>
+            <span class="section-kicker">QUICK LINK</span>
+            <h3 class="modal-title" id="quickLinkTitle">Add Link to Slot</h3>
+            <p class="modal-lead">Paste your project link here to save it right away.</p>
+            <form id="quickLinkForm" class="link-form">
+                <label for="quickLinkName">Project Name</label>
+                <input type="text" id="quickLinkName" placeholder="Project Title" required />
+
+                <label for="quickLinkUrl">Project URL (https://...)</label>
+                <input type="url" id="quickLinkUrl" placeholder="https://..." required />
+
+                <div class="link-form-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelQuickLinkBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- case study popup (filled by script.js) -->
+    <div class="modal-backdrop" id="caseStudyModal" aria-hidden="true">
+        <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="csModalTitle">
+            <button type="button" class="modal-close" id="closeCsModal" aria-label="Close modal">✕</button>
+            <span class="section-kicker" id="csModalTag">CASE STUDY</span>
+            <h3 class="modal-title" id="csModalTitle">Project Title</h3>
+            <p class="modal-lead" id="csModalLead"></p>
+            <div class="modal-grid">
+                <div class="modal-block">
+                    <h4>Focus &amp; Goal</h4>
+                    <p id="csModalChallenge"></p>
+                </div>
+                <div class="modal-block">
+                    <h4>Design &amp; Implementation</h4>
+                    <p id="csModalSolution"></p>
+                </div>
+            </div>
+            <div class="modal-highlights">
+                <h4>Key Highlights</h4>
+                <ul id="csModalBullets"></ul>
+            </div>
+            <div class="modal-footer-bar">
+                <div class="project-tags" id="csModalTags"></div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="csModalLiveBtn">Open Project ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- resume popup -->
+    <div class="modal-backdrop" id="cvModal" aria-hidden="true">
+        <div class="modal-sheet modal-sheet-cv" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+            <div class="cv-toolbar no-print">
+                <span class="section-kicker">RESUME</span>
+                <div class="cv-toolbar-actions">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button>
+                    <button type="button" class="modal-close-inline" id="closeCvModal">Close ✕</button>
+                </div>
+            </div>
+
+            <div class="cv-paper" id="cvPaper">
+                <div class="cv-header">
+                    <div class="cv-header-left">
+                        <img src="Poulami.jpg" alt="Poulami Nandi" class="cv-photo" />
+                        <div>
+                            <h2 id="cvModalTitle">POULAMI NANDI</h2>
+                            <p class="cv-role">Frontend Developer | Web Developer</p>
+                            <p class="cv-contact-line">
+                                +91 7044024455 · poulami.n.official@gmail.com · Kolkata, India
+                            </p>
+                            <p class="cv-contact-line">
+                                linkedin.com/in/poulami-nandi-b07901323 · github.com/Poulami-sudo · poulami-sudo.github.io/My-Portfolio
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h5>SUMMARY</h5>
+                    <p>Detail-oriented Frontend Developer with hands-on experience building responsive websites and contributing to mobile apps. Skilled in HTML5, CSS3, JavaScript, React, Expo and React Native, with experience in UI/UX design and AI-assisted
+                        development using Cursor, Claude and Perplexity.</p>
+                </div>
+
+                <div class="cv-section">
+                    <h5>TECHNICAL SKILLS</h5>
+                    <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, React, Responsive Design &nbsp;|&nbsp; <strong>Mobile:</strong> Expo, React Native</p>
+                    <p><strong>Database &amp; Backend:</strong> Python (Learning), PHP, Laravel, MySQL, SQL, Backend Development Fundamentals (Currently Learning)</p>
+                    <p><strong>UI/UX &amp; Tools:</strong> Figma, Wireframing, Prototyping, Adobe XD, Canva, Git, GitHub, Jira, VS Code</p>
+                    <p><strong>AI &amp; Languages:</strong> Cursor, Claude, Perplexity, AI-Assisted Game Dev &nbsp;|&nbsp; English, Hindi, Bengali</p>
+                </div>
+
+                <div class="cv-section">
+                    <h5>PROFESSIONAL EXPERIENCE</h5>
+                    <div class="cv-item">
+                        <div class="cv-item-head">
+                            <strong>Frontend Developer — Nexgino Technology Solutions (Remote | New Town, Kolkata)</strong>
+                            <span>Nov 2026 – Present</span>
+                        </div>
+                        <p>Build responsive websites and contribute to mobile apps using Expo and React Native. Work with AI-powered development tools, Git, GitHub and Jira, and occasionally contribute to AI-assisted game development.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-head">
+                            <strong>UI/UX Design Intern — LearniLMWorld</strong>
+                            <span>Sep 2026 – Oct 2026</span>
+                        </div>
+                        <p>Designed wireframes, user flows and high-fidelity Figma prototypes.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-head">
+                            <strong>Freelance Frontend &amp; UI/UX Designer</strong>
+                            <span>July 2026 – Present</span>
+                        </div>
+                        <p>Build responsive websites, editorial portals and brand design systems.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-head">
+                            <strong>Dance Teacher — Taurian World School, Ranchi</strong>
+                            <span>Sep 2025 – Apr 2026</span>
+                        </div>
+                        <p>Taught Classical Kathak and led school-wide cultural productions.</p>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h5>EDUCATION &amp; CERTIFICATIONS</h5>
+                    <p><strong>Master of Computer Applications (MCA)</strong> — Savitribai Phule Pune University (SPPU) <em>(Currently Pursuing)</em></p>
+                    <p><strong>Full Stack Development with AI Integration</strong> — Physics Wallah (PW Skills) <em>(Completed, Dec 2026)</em></p>
+                    <p><strong>Master's in Performing Arts (Dance)</strong> — Indira Kala Sangeet Vishwavidyalaya <em>(2025)</em></p>
+                    <p><strong>Bachelor's in Performing Arts (Dance)</strong> — Rabindra Bharati University <em>(2022)</em></p>
+                    <p><strong>Advanced Diploma in Computer Application (ADCA)</strong> — Brain Power Computer Academy <em>(2018)</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- copy toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+    <!-- script.js still looks for these ids -->
+    <button type="button" id="openCvBtnHeader" hidden></button>
+    <button type="button" id="openCvBtnMobile" hidden></button>
+    <button type="button" id="openCvBtnHero" hidden></button>
+    <button type="button" id="openCvBtnContact" hidden></button>
+
+    <button type="button" id="openAddProjectModalBtn" hidden></button>
+    <button type="button" id="reservedSlotBox" hidden></button>
+    <button type="button" id="reservedSlotTitle" hidden></button>
+    <button type="button" id="reservedSlotDesc" hidden></button>
+    <button type="button" id="reservedSlotUrlText" hidden></button>
+    <button type="button" id="slotAddProjectBtn" hidden></button>
+    <button type="button" id="slotAddLinkBtn" hidden></button>
+
+    <script src="script.js?v=6"></script>
+</body>
+
+</html>
