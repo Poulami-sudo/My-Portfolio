@@ -10,15 +10,73 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=18" />
+    <link rel="stylesheet" href="style.css?v=20" />
     <script>
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            document.documentElement.classList.add("js-anim");
-        }
+        (function() {
+            var root = document.documentElement;
+            var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!calm) root.classList.add("js-anim");
+            if (calm || location.hash) return;
+
+            // welcome screen: shown first, then the curtain opens
+            root.classList.add("intro-on", "intro-lock", "intro-pending");
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            window.scrollTo(0, 0);
+
+            var opened = false;
+            var waited = false;
+            var loaded = false;
+
+            function done() {
+                root.classList.add("intro-done");
+                root.classList.remove("intro-lock");
+            }
+
+            function open() {
+                if (opened) return;
+                opened = true;
+                root.classList.add("intro-open");
+                root.classList.remove("intro-pending");
+                document.dispatchEvent(new Event("introopen"));
+                setTimeout(done, 1400);
+            }
+
+            function check() {
+                if (waited && loaded) open();
+            }
+
+            setTimeout(function() {
+                waited = true;
+                check();
+            }, 2600);
+            window.addEventListener("load", function() {
+                loaded = true;
+                check();
+            });
+            setTimeout(open, 6500);
+            document.addEventListener("keydown", function(e) {
+                if (e.key === "Escape") open();
+            });
+            document.addEventListener("DOMContentLoaded", function() {
+                var skip = document.getElementById("introSkip");
+                if (skip) skip.addEventListener("click", open);
+            });
+        })();
     </script>
 </head>
 
 <body>
+    <div class="intro" id="intro">
+        <div class="intro-panel intro-panel-left"></div>
+        <div class="intro-panel intro-panel-right"></div>
+        <span class="intro-line" aria-hidden="true"></span>
+        <div class="intro-content">
+            <span class="intro-mask"><span class="intro-small">Welcome to</span></span>
+            <span class="intro-mask"><span class="intro-big">My Portfolio</span></span>
+        </div>
+        <button type="button" class="intro-skip" id="introSkip">Skip intro</button>
+    </div>
+
 
     <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -575,11 +633,6 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="Poulami.jpg" alt="Poulami Nandi" />
-                <span><strong>Poulami Nandi</strong> · Frontend Developer</span>
-            </div>
-            <p class="footer-tagline">Code · Design · Build</p>
             <p class="footer-copy">© 2026 Poulami Nandi. All rights reserved.</p>
         </div>
     </footer>
@@ -955,11 +1008,20 @@
                         started = true;
                         play(hero, 0);
                     };
-                    if (document.fonts && document.fonts.ready) {
-                        document.fonts.ready.then(go);
-                        setTimeout(go, 600);
+                    var begin = function() {
+                        if (document.fonts && document.fonts.ready) {
+                            document.fonts.ready.then(go);
+                            setTimeout(go, 600);
+                        } else {
+                            go();
+                        }
+                    };
+                    if (root.classList.contains("intro-pending")) {
+                        document.addEventListener("introopen", begin, {
+                            once: true
+                        });
                     } else {
-                        go();
+                        begin();
                     }
                 }
             } catch (err) {
