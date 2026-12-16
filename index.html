@@ -10,7 +10,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=15" />
+    <link rel="stylesheet" href="style.css?v=18" />
+    <script>
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("js-anim");
+        }
+    </script>
 </head>
 
 <body>
@@ -90,7 +95,7 @@
                         </a>
                     </div>
 
-                    <div class="hero-metrics hero-anim" style="--d: 0.36s;">
+                    <div class="hero-metrics hero-anim" style="--d: 1.2s;">
                         <div class="metric-pill">
                             <span class="metric-val">10+</span>
                             <span class="metric-lbl">Web &amp; UI/UX Projects</span>
@@ -214,8 +219,8 @@
                             <p>I like working on both sides. I can sketch a screen in Figma and then turn it into React or React Native.</p>
                         </div>
 
-                        <div class="bento-card reveal-up" style="--delay: 0.18s;">
-                            <span class="card-badge-indigo">My Workflow</span>
+                        <div class="bento-card bento-accent-navy reveal-up" style="--delay: 0.18s;">
+                            <span class="card-badge-gold">My Workflow</span>
                             <h3>AI as a helper</h3>
                             <p>I use Cursor, Claude and Perplexity when I'm stuck or researching something. For teamwork, I use Git, GitHub and Jira.</p>
                         </div>
@@ -478,7 +483,7 @@
 
                 <div class="edu-grid">
                     <div class="edu-card edu-featured reveal-up">
-                        <span class="edu-year">Currently Pursuing</span>
+                        <span class="edu-year">November 2026 – Currently pursuing</span>
                         <h3>Master of Computer Applications (MCA)</h3>
                         <p class="edu-org">Savitribai Phule Pune University (SPPU)</p>
                         <span class="edu-tag">Postgraduate Computer Science</span>
@@ -743,7 +748,7 @@
 
                 <div class="cv-section">
                     <h5>EDUCATION &amp; CERTIFICATIONS</h5>
-                    <p><strong>Master of Computer Applications (MCA)</strong> — Savitribai Phule Pune University (SPPU) <em>(Currently Pursuing)</em></p>
+                    <p><strong>Master of Computer Applications (MCA)</strong> — Savitribai Phule Pune University (SPPU) <em>(November 2026 – Currently pursuing)</em></p>
                     <p><strong>Full Stack Development with AI Integration</strong> — Physics Wallah (PW Skills) <em>(Completed, Dec 2026)</em></p>
                     <p><strong>Master's in Performing Arts (Dance)</strong> — Indira Kala Sangeet Vishwavidyalaya <em>(2025)</em></p>
                     <p><strong>Bachelor's in Performing Arts (Dance)</strong> — Rabindra Bharati University <em>(2022)</em></p>
@@ -785,6 +790,265 @@
                     drawer.classList.remove("open");
                 }
             }, true);
+        })();
+    </script>
+    <script>
+        // entrance and scroll animations (each one plays once)
+        (function() {
+            var root = document.documentElement;
+            if (!root.classList.contains("js-anim") || !("IntersectionObserver" in window)) return;
+
+            function splitWords(el) {
+                var original = el.innerHTML;
+                (function walk(node) {
+                    Array.prototype.slice.call(node.childNodes).forEach(function(c) {
+                        if (c.nodeType === 3) {
+                            var frag = document.createDocumentFragment();
+                            c.nodeValue.split(/(\s+)/).forEach(function(part) {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) {
+                                    frag.appendChild(document.createTextNode(part));
+                                } else {
+                                    var m = document.createElement("span");
+                                    var i = document.createElement("span");
+                                    m.className = "wm";
+                                    i.className = "wi";
+                                    i.textContent = part;
+                                    m.appendChild(i);
+                                    frag.appendChild(m);
+                                }
+                            });
+                            node.replaceChild(frag, c);
+                        } else if (c.nodeType === 1) {
+                            walk(c);
+                        }
+                    });
+                })(el);
+                el.__orig = original;
+            }
+
+            function setLines(el) {
+                var tops = [];
+                el.querySelectorAll(".wm").forEach(function(m) {
+                    var t = Math.round(m.getBoundingClientRect().top);
+                    var idx = -1;
+                    tops.forEach(function(v, k) {
+                        if (Math.abs(v - t) < 4) idx = k;
+                    });
+                    if (idx < 0) {
+                        tops.push(t);
+                        idx = tops.length - 1;
+                    }
+                    m.firstChild.style.setProperty("--li", idx);
+                });
+                return tops.length;
+            }
+
+            function wrapMask(el) {
+                var mk = document.createElement("span");
+                var inner = document.createElement("span");
+                mk.className = "mk";
+                inner.className = "mk-in";
+                while (el.firstChild) inner.appendChild(el.firstChild);
+                mk.appendChild(inner);
+                el.appendChild(mk);
+            }
+
+            function unwrapMask(el) {
+                var mk = el.querySelector(".mk");
+                var inner = el.querySelector(".mk-in");
+                if (!mk || !inner) return;
+                while (inner.firstChild) el.appendChild(inner.firstChild);
+                el.removeChild(mk);
+            }
+
+            function finish(el, type) {
+                if (type === "mask") unwrapMask(el);
+                if (type === "words" && el.__orig) el.innerHTML = el.__orig;
+                el.removeAttribute("data-rv");
+                el.classList.remove("is-in");
+                el.style.removeProperty("--rv-d");
+                el.style.removeProperty("--base");
+            }
+
+            function play(el, delay) {
+                var type = el.__rvType;
+                var lines = 0;
+                el.style.setProperty("--rv-d", delay + "s");
+                if (type === "words") lines = setLines(el);
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() {
+                        el.classList.add("is-in");
+                    });
+                });
+                var base = parseFloat(el.style.getPropertyValue("--base")) || 0;
+                var total = delay + base + lines * 0.11 + 1.3;
+                setTimeout(function() {
+                    finish(el, type);
+                }, total * 1000);
+            }
+
+            function mark(selector, type) {
+                var list = [];
+                document.querySelectorAll("main " + selector).forEach(function(el) {
+                    if (el.__rvType) return;
+                    el.__rvType = type;
+                    if (type === "mask") wrapMask(el);
+                    if (type === "words") splitWords(el);
+                    el.setAttribute("data-rv", type);
+                    list.push(el);
+                });
+                return list;
+            }
+
+            try {
+                var io = new IntersectionObserver(function(entries) {
+                    var shown = entries.filter(function(e) {
+                            return e.isIntersecting;
+                        })
+                        .map(function(e) {
+                            return e.target;
+                        })
+                        .sort(function(a, b) {
+                            return a.compareDocumentPosition(b) & 4 ? -1 : 1;
+                        });
+                    shown.forEach(function(el, i) {
+                        io.unobserve(el);
+                        play(el, Math.min(i, 8) * 0.09);
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -6% 0px"
+                });
+
+                var groups = [
+                    mark(".section-kicker", "up"),
+                    mark(".section-title", "mask"),
+                    mark(".contact-heading", "mask"),
+                    mark(".contact-sub", "words"),
+                    mark(".projects-toolbar-right", "up"),
+                    mark(".bento-card", "up"),
+                    mark(".skill-card", "up"),
+                    mark(".timeline-card", "up"),
+                    mark(".edu-card", "up"),
+                    mark(".contact-panel", "up"),
+                    mark(".contact-cta-row", "up"),
+                    mark(".contact-card-item", "up")
+                ];
+                groups.forEach(function(g) {
+                    g.forEach(function(el) {
+                        io.observe(el);
+                    });
+                });
+
+                // hero paragraph plays on load
+                var hero = document.querySelector(".hero-subtitle");
+                if (hero) {
+                    hero.__rvType = "words";
+                    splitWords(hero);
+                    hero.setAttribute("data-rv", "words");
+                    hero.classList.add("rv-ready");
+                    hero.style.setProperty("--base", "0.5s");
+                    var started = false;
+                    var go = function() {
+                        if (started) return;
+                        started = true;
+                        play(hero, 0);
+                    };
+                    if (document.fonts && document.fonts.ready) {
+                        document.fonts.ready.then(go);
+                        setTimeout(go, 600);
+                    } else {
+                        go();
+                    }
+                }
+            } catch (err) {
+                root.classList.remove("js-anim");
+                document.querySelectorAll("[data-rv]").forEach(function(el) {
+                    el.removeAttribute("data-rv");
+                });
+            }
+        })();
+    </script>
+    <script>
+        // project cards stack on top of each other while scrolling
+        (function() {
+            var grid = document.getElementById("projectsGrid");
+            if (!grid) return;
+            var wide = window.matchMedia("(min-width: 861px)");
+            var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+            var TOP = 104;
+            var STEP = 16;
+            var cards = [];
+            var queued = false;
+
+            function shownCards() {
+                return Array.prototype.filter.call(grid.querySelectorAll(".project-box"), function(c) {
+                    return !c.classList.contains("hidden-by-filter");
+                });
+            }
+
+            function setup() {
+                cards = shownCards();
+                var tallest = 0;
+                cards.forEach(function(c, i) {
+                    c.style.setProperty("--si", i);
+                    tallest = Math.max(tallest, c.offsetHeight);
+                });
+                var fits = TOP + STEP * (cards.length - 1) + tallest + 24 <= window.innerHeight;
+                var on = wide.matches && !calm.matches && cards.length > 1 && fits;
+                grid.classList.toggle("stack-on", on);
+                if (!on) {
+                    cards.forEach(function(c) {
+                        c.style.removeProperty("--ss");
+                        c.style.removeProperty("--so");
+                    });
+                }
+                update();
+            }
+
+            function update() {
+                queued = false;
+                if (!grid.classList.contains("stack-on")) return;
+                var vh = window.innerHeight;
+                var progress = [0];
+                var j, i, k, sum;
+                for (j = 1; j < cards.length; j++) {
+                    var stick = TOP + STEP * j;
+                    var d = (cards[j].getBoundingClientRect().top - stick) / (vh - stick);
+                    progress[j] = 1 - Math.min(Math.max(d, 0), 1);
+                }
+                for (i = 0; i < cards.length; i++) {
+                    sum = 0;
+                    for (k = i + 1; k < cards.length; k++) sum += progress[k];
+                    cards[i].style.setProperty("--ss", (1 - 0.03 * sum).toFixed(4));
+                    cards[i].style.setProperty("--so", (0.07 * sum).toFixed(4));
+                }
+            }
+
+            function queue() {
+                if (queued) return;
+                queued = true;
+                requestAnimationFrame(update);
+            }
+
+            window.addEventListener("scroll", queue, {
+                passive: true
+            });
+            window.addEventListener("resize", setup);
+            window.addEventListener("load", setup);
+            new MutationObserver(function(records) {
+                var changed = records.some(function(r) {
+                    return r.target !== grid;
+                });
+                if (changed) setup();
+            }).observe(grid, {
+                subtree: true,
+                childList: true,
+                attributes: true,
+                attributeFilter: ["class"]
+            });
+            setup();
         })();
     </script>
 </body>
