@@ -2501,18 +2501,10 @@ button {
     position: fixed;
     inset: 0;
     z-index: 3000;
-    animation: introFailsafe 0s linear 8s forwards;
 }
 
 .intro-done .intro {
     display: none;
-}
-
-@keyframes introFailsafe {
-    to {
-        visibility: hidden;
-        pointer-events: none;
-    }
 }
 
 .intro-lock,
@@ -2594,7 +2586,7 @@ button {
 .intro-mask {
     display: block;
     overflow: hidden;
-    padding: 0.08em 0.2em 0.18em;
+    padding: 0.1em 0.3em 0.1em;
 }
 
 .intro-small,
@@ -2618,7 +2610,8 @@ button {
     font-style: italic;
     font-weight: 500;
     font-size: clamp(2.8rem, 9vw, 6.4rem);
-    line-height: 1.1;
+    line-height: 1.25;
+    padding: 0.05em 0.3em 0.28em;
     background: linear-gradient(90deg, #FFFFFF 0%, #C9C4FF 55%, #E6C68B 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -2631,6 +2624,54 @@ button {
     to {
         transform: none;
     }
+}
+
+.intro-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    animation: introFade 0.8s ease 1.4s forwards;
+    transition: opacity 0.3s ease;
+}
+
+.intro-hint i {
+    display: block;
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(to bottom, rgba(198, 147, 75, 0), rgba(198, 147, 75, 0.95));
+    transform-origin: top;
+    animation: introHint 1.8s cubic-bezier(0.65, 0, 0.35, 1) 2s infinite;
+}
+
+@keyframes introHint {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+    35% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scaleY(1);
+        opacity: 0;
+    }
+}
+
+.intro-open .intro-hint {
+    opacity: 0 !important;
 }
 
 .intro-skip {
@@ -2696,46 +2737,127 @@ button {
     color: rgba(255, 255, 255, 0.72);
 }
 
-opacity: 0;
-animation: introFade 0.6s ease 1.4s forwards;
-transition: background 0.2s ease,
-color 0.2s ease,
-border-color 0.2s ease;
 
-}
-.intro-skip:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.5);
-    color: #FFFFFF;
-}
-.intro-open .intro-skip {
-    opacity: 0 !important;
-    pointer-events: none;
-}
-@keyframes introFade {
-    to {
-        opacity: 1;
-    }
+/* contact section: off-white background */
+
+#contact.section.theme-lavender {
+    background: #F7F5F0;
 }
 
-/* hero waits until the curtain opens */
-.intro-pending .hero-anim,
+
+/* Copy / Open links start at the same position */
+
+.contact-card-item .copy-pill {
+    flex: 0 0 66px;
+    min-width: 66px;
+    text-align: left;
+}
+
+
+/* ==================== CARD HOVER BORDER (matches each section colour) ==================== */
+
+#about {
+    --hv: #7FB0EE;
+}
+
+#skills {
+    --hv: #9B83F0;
+}
+
+#experience {
+    --hv: #D3BC8A;
+}
+
+#education {
+    --hv: #7FB0EE;
+}
+
+#about .bento-card:not(.bento-accent-navy),
+#skills .skill-card,
+#experience .timeline-card,
+#education .edu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#about .bento-card:not(.bento-accent-navy):hover,
+#skills .skill-card:hover,
+#experience .timeline-card:hover,
+#education .edu-card:hover {
+    border-color: var(--hv);
+    box-shadow: 0 0 0 1px var(--hv), var(--shadow-md);
+}
+
+intro-pending .hero-anim,
 .intro-pending .hero-cta-group .btn {
     animation-play-state: paused !important;
 }
+
 @media (prefers-reduced-motion: reduce) {
     .intro {
         display: none !important;
     }
 }
 
+
 /* footer: copyright line only */
+
 .site-footer .footer-inner {
     justify-content: center;
     text-align: center;
 }
+
 .site-footer .footer-copy {
     margin: 0;
     font-size: 0.88rem;
     color: rgba(255, 255, 255, 0.72);
+}
+
+
+/* contact section: off-white background */
+
+#contact.section.theme-lavender {
+    background: #F7F5F0;
+}
+
+
+/* Copy / Open links start at the same position */
+
+.contact-card-item .copy-pill {
+    flex: 0 0 66px;
+    min-width: 66px;
+    text-align: left;
+}
+
+
+/* ==================== CARD HOVER BORDER (matches each section colour) ==================== */
+
+#about {
+    --hv: #7FB0EE;
+}
+
+#skills {
+    --hv: #9B83F0;
+}
+
+#experience {
+    --hv: #D3BC8A;
+}
+
+#education {
+    --hv: #7FB0EE;
+}
+
+#about .bento-card:not(.bento-accent-navy),
+#skills .skill-card,
+#experience .timeline-card,
+#education .edu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#about .bento-card:not(.bento-accent-navy):hover,
+#skills .skill-card:hover,
+#experience .timeline-card:hover,
+#education .edu-card:hover {
+    border-color: var(--hv);
+    box-shadow: 0 0 0 1px var(--hv), var(--shadow-md);
 }

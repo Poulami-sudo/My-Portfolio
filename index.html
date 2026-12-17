@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20" />
+    <link rel="stylesheet" href="style.css?v=22" />
     <script>
         (function() {
             var root = document.documentElement;
@@ -18,14 +18,18 @@
             if (!calm) root.classList.add("js-anim");
             if (calm || location.hash) return;
 
-            // welcome screen: shown first, then the curtain opens
+            // welcome screen: stays until the visitor scrolls, then the curtain opens
             root.classList.add("intro-on", "intro-lock", "intro-pending");
             if ("scrollRestoration" in history) history.scrollRestoration = "manual";
             window.scrollTo(0, 0);
 
             var opened = false;
-            var waited = false;
-            var loaded = false;
+            var ready = false;
+            var startY = 0;
+
+            setTimeout(function() {
+                ready = true;
+            }, 1400);
 
             function done() {
                 root.classList.add("intro-done");
@@ -35,28 +39,48 @@
             function open() {
                 if (opened) return;
                 opened = true;
+                window.removeEventListener("wheel", onWheel);
+                window.removeEventListener("touchstart", onTouchStart);
+                window.removeEventListener("touchmove", onTouchMove);
+                window.removeEventListener("keydown", onKey);
                 root.classList.add("intro-open");
                 root.classList.remove("intro-pending");
                 document.dispatchEvent(new Event("introopen"));
                 setTimeout(done, 1400);
             }
 
-            function check() {
-                if (waited && loaded) open();
+            function gesture() {
+                if (ready) open();
             }
 
-            setTimeout(function() {
-                waited = true;
-                check();
-            }, 2600);
-            window.addEventListener("load", function() {
-                loaded = true;
-                check();
+            function onWheel(e) {
+                if (Math.abs(e.deltaY) > 4) gesture();
+            }
+
+            function onTouchStart(e) {
+                startY = e.touches[0].clientY;
+            }
+
+            function onTouchMove(e) {
+                if (Math.abs(startY - e.touches[0].clientY) > 24) gesture();
+            }
+
+            function onKey(e) {
+                var k = e.key;
+                if (k === "Escape" || k === "Enter") open();
+                else if (k === "ArrowDown" || k === "PageDown" || k === "End" || k === " ") gesture();
+            }
+
+            window.addEventListener("wheel", onWheel, {
+                passive: true
             });
-            setTimeout(open, 6500);
-            document.addEventListener("keydown", function(e) {
-                if (e.key === "Escape") open();
+            window.addEventListener("touchstart", onTouchStart, {
+                passive: true
             });
+            window.addEventListener("touchmove", onTouchMove, {
+                passive: true
+            });
+            window.addEventListener("keydown", onKey);
             document.addEventListener("DOMContentLoaded", function() {
                 var skip = document.getElementById("introSkip");
                 if (skip) skip.addEventListener("click", open);
@@ -74,6 +98,7 @@
             <span class="intro-mask"><span class="intro-small">Welcome to</span></span>
             <span class="intro-mask"><span class="intro-big">My Portfolio</span></span>
         </div>
+        <div class="intro-hint" aria-hidden="true"><span>Scroll to open</span><i></i></div>
         <button type="button" class="intro-skip" id="introSkip">Skip intro</button>
     </div>
 
